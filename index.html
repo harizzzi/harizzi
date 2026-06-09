@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Hariz Iqmal | Professional Portfolio</title>
+    <!-- Google Fonts for Luxury Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@200;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f10;
+            --surface-color: #12181a;
+            --accent-gold: #d4af37;
+            --accent-green: #1b3d36;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aab0;
+            --border-color: #232e30;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Luxury Subtle Background Ambient Glares */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 85% 15%, rgba(27, 61, 54, 0.2) 0%, transparent 60%),
+                        radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Elegant Sticky Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(11, 15, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1.5rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero / Profile Section */
+        .hero {
+            padding: 7rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--accent-gold);
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.8rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 560px;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .hero-description2 {
+            color: goldenrod;
+            font-size: 1.4rem;
+            max-width: 560px;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--accent-gold);
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            border-radius: 2px;
+            font-weight: 500;
+        }
+
+        .hero-image-container {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .hero-image {
+            width: 320px;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 4px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-image-container::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 320px;
+            height: 420px;
+            border: 1px solid var(--accent-gold);
+            border-radius: 4px;
+            z-index: 1;
+            transition: transform 0.4s ease;
+        }
+
+        .hero-image-container:hover::after {
+            transform: translate(-8px, -8px);
+        }
+
+        /* Section Layouts */
+        .section {
+            padding: 7rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.6rem;
+            font-weight: 400;
+            margin-bottom: 3.5rem;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 1px;
+            background-color: var(--accent-gold);
+        }
+
+        /* Core Grid Layouts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-gold));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(214, 175, 55, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-meta {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Luxury Asymmetric Gallery for Technical Proof (Pinterest Style) */
+        .evidence-gallery {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+        }
+
+        .evidence-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .evidence-img.landscape-1 {
+            grid-column: 1;
+            grid-row: 1;
+            height: 110px;
+        }
+
+        .evidence-img.portrait-1 {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            height: 240px;
+        }
+
+        .evidence-img.portrait-2 {
+            grid-column: 1;
+            grid-row: 2 / span 2;
+            height: 240px;
+        }
+
+        .evidence-img.landscape-2 {
+            grid-column: 2;
+            grid-row: 3;
+            height: 110px;
+        }
+
+        .evidence-img:hover {
+            transform: scale(1.03);
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            z-index: 5;
+        }
+
+        /* Achievements Styling */
+        .achievement-highlight {
+            font-size: 2.2rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .card-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .card-list li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .card-list li::before {
+            content: "―";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* Competitions Grid Layout */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .comp-item {
+            background: linear-gradient(145deg, #12181a, #0e1315);
+            border: 1px solid var(--border-color);
+            padding: 1.8rem;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.3s ease;
+        }
+
+        .comp-item:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .comp-name {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* FREEFORM / FREESIZE CONTAINER STYLE FOR CERTIFICATES */
+        .cert-preview-container {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            border: 1px solid var(--border-color);
+            background-color: #0b0f10;
+            display: block;
+            cursor: pointer;
+        }
+
+        .cert-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            opacity: 0.75;
+            transition: opacity 0.3s ease;
+        }
+
+        .comp-item:hover .cert-img {
+            opacity: 1;
+        }
+
+        /* Contact Details Layout */
+        .contact-box {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-method h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-method p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* Modern Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        footer .logo-footer {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        footer .copyright {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+
+        /* PREMIUM LIGHTBOX/MODAL STYLING */
+        .lightbox-modal {
+            display: none; /* Sentiasa sorok asal tak diklik */
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(7, 10, 11, 0.95); /* Gelap premium translucent */
+            z-index: 9999; /* Sentiasa berada paling atas layer */
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 85%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox-modal.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        /* Butang Pangkah (X) Close */
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2.5rem;
+            color: var(--text-primary);
+            font-size: 2.5rem;
+            font-weight: 200;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.3s ease;
+            user-select: none;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        /* Responsive Mechanics */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 4rem 0;
+                gap: 2.5rem;
+            }
+
+            .hero-description {
+                margin: 0 auto;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-image, .hero-image-container::after {
+                width: 260px;
+                height: 340px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section {
+                padding: 4rem 0;
+            }
+
+            .contact-box {
+                flex-direction: column;
+                padding: 2rem;
+            }
+
+            .evidence-gallery {
+                grid-template-columns: 1fr;
+            }
+            .evidence-img.landscape-1, 
+            .evidence-img.portrait-1, 
+            .evidence-img.portrait-2, 
+            .evidence-img.landscape-2 {
+                grid-column: auto;
+                grid-row: auto;
+                height: 160px;
+            }
+            .lightbox-close {
+                top: 1.5rem;
+                right: 1.5rem;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">hrz<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Hero Section -->
+        <section id="about" class="hero">
+            <div class="hero-content">
+                <p class="hero-subtitle">Computer Systems & Networks</p>
+                <h1 class="hero-title">Muhammad Hariz Iqmal</h1>
+                <p class="hero-description">
+                    IT Computer System and Networking student at KV Ipoh with solid foundations in building structured enterprise network configurations, managing robust system infrastructures, and optimizing intricate computing and console internal hardware architectures.
+                <p class="hero-description2">
+                    My dream was to become network engineer/professional technician 
+                </p>
+                <span class="hero-badge">Learning IT Since 13</span>
+            </div>
+            <div class="hero-image-container">
+                <img src="encem.png" alt="Muhammad Hariz Iqmal" class="hero-image clickable-img">
+            </div>
+        </section>
+
+        <!-- Technical Skills Section (With Aesthetic Asymmetric Gallery) -->
+        <section id="skills" class="section">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="grid">
+                
+                <!-- Skill 1: Network Configuration -->
+                <div class="card">
+                    <div class="card-meta">Infrastructure</div>
+                    <h3 class="card-title">Network Configuration</h3>
+                    <p class="card-subtitle">Deploying enterprise routing rules, subnetting structures, VLAN segmentation, and secure network architectures.</p>
+                    
+                    <!-- Aesthetic Cross-Grid Layout -->
+                    <div class="evidence-gallery">
+                        <img src="network1.webp" alt="Network Lab 1" class="evidence-img landscape-1 clickable-img">
+                        <img src="network3.webp" alt="Network Lab 2" class="evidence-img portrait-1 clickable-img">
+                        <img src="network4.webp" alt="Network Lab 3" class="evidence-img portrait-2 clickable-img">
+                        <img src="network2.webp" alt="Network Lab 4" class="evidence-img landscape-2 clickable-img">
+                    </div>
+                </div>
+
+                <!-- Skill 2: Hardware Engineering -->
+                <div class="card">
+                    <div class="card-meta">Architecture</div>
+                    <h3 class="card-title">Hardware Engineering</h3>
+                    <p class="card-subtitle">Comprehensive maintenance, diagnostic troubleshooting, and fine-tuning of PC components and modern gaming console controller hardware.</p>
+                    
+                    <div class="evidence-gallery">
+                        <img src="hardware3.webp" alt="PC Assembly" class="evidence-img landscape-1 clickable-img">
+                        <img src="hardware4.webp" alt="Hardware Repair" class="evidence-img portrait-1 clickable-img">
+                        <img src="hardware1.webp" alt="Controller Mod" class="evidence-img portrait-2 clickable-img">
+                        <img src="hardware2.webp" alt="Diagnostics" class="evidence-img landscape-2 clickable-img">
+                    </div>
+                </div>
+
+                <!-- Skill 3: Server Administration -->
+                <div class="card">
+                    <div class="card-meta">Administration</div>
+                    <h3 class="card-title">Server Management</h3>
+                    <p class="card-subtitle">Configuring network operating systems, initializing directory structures, and maintaining active server software nodes securely.</p>
+                    
+                    <div class="evidence-gallery">
+                        <img src="server_proof1.jpg" alt="Server Setup" class="evidence-img landscape-1 clickable-img">
+                        <img src="server_proof2.jpg" alt="Active Directory" class="evidence-img portrait-1 clickable-img">
+                        <img src="server_proof3.jpg" alt="Linux Terminal" class="evidence-img portrait-2 clickable-img">
+                        <img src="server_proof4.jpg" alt="Server Monitor" class="evidence-img landscape-2 clickable-img">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Verified Certifications Section (Freesize) -->
+        <section id="certifications" class="section">
+            <h2 class="section-title">Professional Credentials</h2>
+            <div class="grid">
+                
+                <!-- CompTIA Network+ -->
+                <div class="card">
+                    <div class="card-meta">2026 Status</div>
+                    <h3 class="card-title">CompTIA Network+</h3>
+                    <p class="card-subtitle">CompTIA | Globally Recognized Network Infrastructure Credential</p>
+                    <div class="cert-preview-container">
+                        <img src="CompTIA Network+ ce certificate_page-0001.jpg" alt="CompTIA Network+ Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+                <!-- Johan KVSkills -->
+                <div class="card">
+                    <div class="card-meta">2026 Champion</div>
+                    <h3 class="card-title">Johan KVSkills</h3>
+                    <p class="card-subtitle">IT Network System Administration | KV Ipoh </p>
+                    <div class="cert-preview-container">
+                        <img src="kvskills.jpg" alt="Johan KVSkills Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Academic & Competition Achievements Section -->
+        <section id="achievements" class="section">
+            <h2 class="section-title">Academic & Competitions</h2>
+            <div class="grid" style="margin-bottom: 4rem;">
+                
+                <!-- Academic Excellence -->
+                <div class="card" style="grid-column: 1 / -1;">
+                    <div class="achievement-highlight">Perfect 4.00 GPA (4 Flat)</div>
+                    <h3 class="card-title">Semester 1 & 2 Vocational Excellence</h3>
+                    <p class="card-subtitle">Getting 4.00 GPA on vocational subject such as:</p>
+                    <ul class="card-list">
+                        <li>Computer Hardware Installation</li>
+                        <li>Server Hardware Installation</li>
+                        <li>IP Address and Subnetting</li>
+                        <li>Computer Software Installation</li>
+                        <li>Server Software Installation</li>
+                        <li>Network Cable Preparation</li>
+                    </ul>
+                </div>
+
+                
+                <div class="card" style="grid-column: 0.7 / -0.7;"> 
+                    <div class="card-meta">2025 Semester 1 Best Student</div>
+                    <h3 class="card-title">2025 Cohort Best student</h3>
+                    <p class="card-subtitle">KV Ipoh The best student of the 2025 cohort and the Best student of the program</p>
+                    <div class="cert-preview-container">
+                        <img src="best.JPG" alt="Johan KVSkills Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Historical Engagements with Freesize Layout Certificates -->
+            <h3 class="card-title" style="margin-bottom: 2rem; font-size: 1.5rem; font-weight: 500;">Historical Engagements & Competitions</h3>
+            <div class="comp-grid">
+                
+                <!-- Item 1 -->
+                <div class="comp-item">
+                    <div class="comp-name">2025 I3DC Competition</div>
+                    <div class="cert-preview-container">
+                        <img src="i3dc.jpg" alt="2025 I3DC Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="comp-item">
+                    <div class="comp-name">2024 National Android Application Development</div>
+                    <div class="cert-preview-container">
+                        <img src="apps.jpg" alt="Android Dev Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+                <div class="comp-item">
+                    <div class="comp-name">2024 AI Generative Poster Competition</div>
+                    <div class="cert-preview-container">
+                        <img src="generatif.jpg" alt="AI Poster Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="comp-item">
+                    <div class="comp-name">2024 National AI Quiz</div>
+                    <div class="cert-preview-container">
+                        <img src="quizai.jpg" alt="National AI Quiz Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="comp-item">
+                    <div class="comp-name">2025 Hour of Code Participant</div>
+                    <div class="cert-preview-container">
+                        <img src="hourofcode.jpg" alt="Hour of Code Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="comp-item">
+                    <div class="comp-name">Introduction to Critical Infrastructure Protection</div>
+                    <div class="cert-preview-container">
+                        <img src="cip.png" alt="Cisco Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+                <div class="comp-item">
+                    <div class="comp-name">Cisco Introduction to Cybersecurity</div>
+                    <div class="cert-preview-container">
+                    <img src="cybersecurity.jpg" alt="Cisco Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+                <div class="comp-item">
+                    <div class="comp-name">Cisco Hardware Basic</div>
+                    <div class="cert-preview-container">
+                    <img src="hardwarebasic.jpg" alt="Cisco Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+                <div class="comp-item">
+                    <div class="comp-name">Cisco OS Basic</div>
+                    <div class="cert-preview-container">
+                    <img src="osbasic.jpg" alt="Cisco Certificate" class="cert-img clickable-img">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Elegant Contact Section -->
+        <section id="contact" class="section">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-box">
+                <div class="contact-method">
+                    <h4>Direct Inquiries</h4>
+                    <p>hariziqmaltt@gmail.com</p>
+                </div>
+                <div class="contact-method">
+                    <h4>Instagram</h4>
+                    <p>@harizzzi.l</p>
+                </div>
+                <div class="contact-method">
+                    <h4>Location</h4>
+                    <p>Perak, Malaysia</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Lightbox Modal Box (Paparan Besar) -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="Enlarged view">
+    </div>
+
+    <!-- Luxury Minimalist Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo-footer">harizzi<span>.</span></div>
+            <div class="copyright"></div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX INTERACTIVE JAVASCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("lightboxModal");
+            const modalImg = document.getElementById("lightboxImg");
+            const closeBtn = document.getElementById("lightboxClose");
+            const clickableImages = document.querySelectorAll(".clickable-img");
+
+            // Fungsi buka imej apabila diklik
+            clickableImages.forEach(img => {
+                img.addEventListener("click", function () {
+                    modal.classList.add("active");
+                    modalImg.src = this.src;
+                    // Elakkan scroll di background semasa gambar membesar
+                    document.body.style.overflow = "hidden"; 
+                });
+            });
+
+            // Fungsi tutup pakai butang pangkah (X)
+            closeBtn.addEventListener("click", function () {
+                closeLightbox();
+            });
+
+            // Fungsi tutup bila klik mana-mana kawasan luar gambar (background gelap)
+            modal.addEventListener("click", function (e) {
+                if (e.target !== modalImg && e.target !== closeBtn) {
+                    closeLightbox();
+                }
+            });
+
+            // Fungsi tutup pakai butang 'Escape' di keyboard (Mesra PC user)
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && modal.classList.contains("active")) {
+                    closeLightbox();
+                }
+            });
+
+            function closeLightbox() {
+                modal.classList.remove("active");
+                // Kembalikan kebolehan scroll sistem asal
+                document.body.style.overflow = "auto"; 
+            }
+        });
+    </script>
+
+</body>
+</html>
